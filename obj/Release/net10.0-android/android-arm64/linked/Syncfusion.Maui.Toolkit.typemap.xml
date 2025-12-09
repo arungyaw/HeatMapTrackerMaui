@@ -1,0 +1,13 @@
+<api type="release" assembly-name="Syncfusion.Maui.Toolkit" mvid="0a1fc1148f3243aca98c59492caf8323">
+  <module assembly-name="Syncfusion.Maui.Toolkit" mvid="0a1fc1148f3243aca98c59492caf8323" mvid-bytes="FMEfCjKPrEOpjFlJLK+DIw==">
+    <types-scratch>
+      <entry key="crc6445ad3511b80f6fdf/GestureDetector_ScaleListener" java-name="crc6445ad3511b80f6fdf/GestureDetector_ScaleListener" managed-type-name="Syncfusion.Maui.Toolkit.Internals.GestureDetector/ScaleListener" token="33554765" />
+      <entry key="crc6445ad3511b80f6fdf/GestureDetector_ScrollListener" java-name="crc6445ad3511b80f6fdf/GestureDetector_ScrollListener" managed-type-name="Syncfusion.Maui.Toolkit.Internals.GestureDetector/ScrollListener" token="33554766" />
+      <entry key="crc6445ad3511b80f6fdf/WindowOverlayStack" java-name="crc6445ad3511b80f6fdf/WindowOverlayStack" managed-type-name="Syncfusion.Maui.Toolkit.Internals.WindowOverlayStack" token="33554790" />
+      <entry key="crc64c0976fbcdb365652/CustomAccessibilityDelegate" java-name="crc64c0976fbcdb365652/CustomAccessibilityDelegate" managed-type-name="Syncfusion.Maui.Toolkit.Graphics.Internals.CustomAccessibilityDelegate" token="33554793" />
+      <entry key="crc64c0976fbcdb365652/CustomAccessibilityProvider" java-name="crc64c0976fbcdb365652/CustomAccessibilityProvider" managed-type-name="Syncfusion.Maui.Toolkit.Graphics.Internals.CustomAccessibilityProvider" token="33554794" />
+      <entry key="crc64c0976fbcdb365652/StaticTextLayout" java-name="crc64c0976fbcdb365652/StaticTextLayout" managed-type-name="Syncfusion.Maui.Toolkit.Graphics.Internals.StaticTextLayout" token="33554804" />
+      <entry key="crc640516eac8f2b5dac9/LayoutViewGroupExt" java-name="crc640516eac8f2b5dac9/LayoutViewGroupExt" managed-type-name="Syncfusion.Maui.Toolkit.Platform.LayoutViewGroupExt" token="33554814" />
+    </types-scratch>
+  </module>
+</api>

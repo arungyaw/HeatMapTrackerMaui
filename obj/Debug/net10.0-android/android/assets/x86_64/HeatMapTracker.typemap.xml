@@ -1,0 +1,10 @@
+<api type="debug" assembly-name="HeatMapTracker" mvid="2b94ebaba5c04353ae8f3c3ad82fda17">
+  <java-to-managed>
+    <entry java-name="crc6467e0c76b1e5d3541/MainActivity" managed-name="HeatMapTracker.MainActivity, HeatMapTracker" managed-type-token-id="33554458" />
+    <entry java-name="crc6467e0c76b1e5d3541/MainApplication" managed-name="HeatMapTracker.MainApplication, HeatMapTracker" managed-type-token-id="33554459" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc6467e0c76b1e5d3541/MainActivity" managed-name="HeatMapTracker.MainActivity, HeatMapTracker" managed-type-token-id="33554458" />
+    <entry java-name="crc6467e0c76b1e5d3541/MainApplication" managed-name="HeatMapTracker.MainApplication, HeatMapTracker" managed-type-token-id="33554459" />
+  </managed-to-java>
+</api>

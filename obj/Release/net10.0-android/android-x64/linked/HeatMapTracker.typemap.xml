@@ -1,0 +1,8 @@
+<api type="release" assembly-name="HeatMapTracker" mvid="08a9ab0b044a4ecc8844e16b1715cd50">
+  <module assembly-name="HeatMapTracker" mvid="08a9ab0b044a4ecc8844e16b1715cd50" mvid-bytes="C6upCEoEzE6IROFrFxXNUA==">
+    <types-scratch>
+      <entry key="crc6467e0c76b1e5d3541/MainActivity" java-name="crc6467e0c76b1e5d3541/MainActivity" managed-type-name="HeatMapTracker.MainActivity" token="33554515" />
+      <entry key="crc6467e0c76b1e5d3541/MainApplication" java-name="crc6467e0c76b1e5d3541/MainApplication" managed-type-name="HeatMapTracker.MainApplication" token="33554516" />
+    </types-scratch>
+  </module>
+</api>

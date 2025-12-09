@@ -1,0 +1,14 @@
+using HeatMapTracker.Models;
+
+namespace HeatMapTracker.Pages
+{
+    public partial class ProjectDetailPage : ContentPage
+    {
+        public ProjectDetailPage(ProjectDetailPageModel model)
+        {
+            InitializeComponent();
+
+            BindingContext = model;
+        }
+    }
+}

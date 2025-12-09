@@ -1,0 +1,1029 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HeatMapTracker</name>
+    </assembly>
+    <members>
+        <member name="M:HeatMapTracker.AppShell.DisplayToastAsync(System.String)">
+            <summary>
+            Shows a short toast message using .NET MAUI Community Toolkit.
+            This is used by existing PageModels like TaskDetailPageModel, MainPageModel, etc.
+            </summary>
+        </member>
+        <member name="T:HeatMapTracker.Data.CategoryRepository">
+            <summary>
+            Repository class for managing categories in the database.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Data.CategoryRepository.#ctor(Microsoft.Extensions.Logging.ILogger{HeatMapTracker.Data.CategoryRepository})">
+            <summary>
+            Initializes a new instance of the <see cref="T:HeatMapTracker.Data.CategoryRepository"/> class.
+            </summary>
+            <param name="logger">The logger instance.</param>
+        </member>
+        <member name="M:HeatMapTracker.Data.CategoryRepository.Init">
+            <summary>
+            Initializes the database connection and creates the Category table if it does not exist.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Data.CategoryRepository.ListAsync">
+            <summary>
+            Retrieves a list of all categories from the database.
+            </summary>
+            <returns>A list of <see cref="T:HeatMapTracker.Models.Category"/> objects.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.CategoryRepository.GetAsync(System.Int32)">
+            <summary>
+            Retrieves a specific category by its ID.
+            </summary>
+            <param name="id">The ID of the category.</param>
+            <returns>A <see cref="T:HeatMapTracker.Models.Category"/> object if found; otherwise, null.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.CategoryRepository.SaveItemAsync(HeatMapTracker.Models.Category)">
+            <summary>
+            Saves a category to the database. If the category ID is 0, a new category is created; otherwise, the existing category is updated.
+            </summary>
+            <param name="item">The category to save.</param>
+            <returns>The ID of the saved category.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.CategoryRepository.DeleteItemAsync(HeatMapTracker.Models.Category)">
+            <summary>
+            Deletes a category from the database.
+            </summary>
+            <param name="item">The category to delete.</param>
+            <returns>The number of rows affected.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.CategoryRepository.DropTableAsync">
+            <summary>
+            Drops the Category table from the database.
+            </summary>
+        </member>
+        <member name="T:HeatMapTracker.Data.ProjectRepository">
+            <summary>
+            Repository class for managing projects in the database.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Data.ProjectRepository.#ctor(HeatMapTracker.Data.TaskRepository,HeatMapTracker.Data.TagRepository,Microsoft.Extensions.Logging.ILogger{HeatMapTracker.Data.ProjectRepository})">
+            <summary>
+            Initializes a new instance of the <see cref="T:HeatMapTracker.Data.ProjectRepository"/> class.
+            </summary>
+            <param name="taskRepository">The task repository instance.</param>
+            <param name="tagRepository">The tag repository instance.</param>
+            <param name="logger">The logger instance.</param>
+        </member>
+        <member name="M:HeatMapTracker.Data.ProjectRepository.Init">
+            <summary>
+            Initializes the database connection and creates the Project table if it does not exist.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Data.ProjectRepository.ListAsync">
+            <summary>
+            Retrieves a list of all projects from the database.
+            </summary>
+            <returns>A list of <see cref="T:HeatMapTracker.Models.Project"/> objects.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.ProjectRepository.GetAsync(System.Int32)">
+            <summary>
+            Retrieves a specific project by its ID.
+            </summary>
+            <param name="id">The ID of the project.</param>
+            <returns>A <see cref="T:HeatMapTracker.Models.Project"/> object if found; otherwise, null.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.ProjectRepository.SaveItemAsync(HeatMapTracker.Models.Project)">
+            <summary>
+            Saves a project to the database. If the project ID is 0, a new project is created; otherwise, the existing project is updated.
+            </summary>
+            <param name="item">The project to save.</param>
+            <returns>The ID of the saved project.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.ProjectRepository.DeleteItemAsync(HeatMapTracker.Models.Project)">
+            <summary>
+            Deletes a project from the database.
+            </summary>
+            <param name="item">The project to delete.</param>
+            <returns>The number of rows affected.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.ProjectRepository.DropTableAsync">
+            <summary>
+            Drops the Project table from the database.
+            </summary>
+        </member>
+        <member name="T:HeatMapTracker.Data.TagRepository">
+            <summary>
+            Repository class for managing tags in the database.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Data.TagRepository.#ctor(Microsoft.Extensions.Logging.ILogger{HeatMapTracker.Data.TagRepository})">
+            <summary>
+            Initializes a new instance of the <see cref="T:HeatMapTracker.Data.TagRepository"/> class.
+            </summary>
+            <param name="logger">The logger instance.</param>
+        </member>
+        <member name="M:HeatMapTracker.Data.TagRepository.Init">
+            <summary>
+            Initializes the database connection and creates the Tag and ProjectsTags tables if they do not exist.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Data.TagRepository.ListAsync">
+            <summary>
+            Retrieves a list of all tags from the database.
+            </summary>
+            <returns>A list of <see cref="T:HeatMapTracker.Models.Tag"/> objects.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.TagRepository.ListAsync(System.Int32)">
+            <summary>
+            Retrieves a list of tags associated with a specific project.
+            </summary>
+            <param name="projectID">The ID of the project.</param>
+            <returns>A list of <see cref="T:HeatMapTracker.Models.Tag"/> objects.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.TagRepository.GetAsync(System.Int32)">
+            <summary>
+            Retrieves a specific tag by its ID.
+            </summary>
+            <param name="id">The ID of the tag.</param>
+            <returns>A <see cref="T:HeatMapTracker.Models.Tag"/> object if found; otherwise, null.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.TagRepository.SaveItemAsync(HeatMapTracker.Models.Tag)">
+            <summary>
+            Saves a tag to the database. If the tag ID is 0, a new tag is created; otherwise, the existing tag is updated.
+            </summary>
+            <param name="item">The tag to save.</param>
+            <returns>The ID of the saved tag.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.TagRepository.SaveItemAsync(HeatMapTracker.Models.Tag,System.Int32)">
+            <summary>
+            Saves a tag to the database and associates it with a specific project.
+            </summary>
+            <param name="item">The tag to save.</param>
+            <param name="projectID">The ID of the project.</param>
+            <returns>The number of rows affected.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.TagRepository.IsAssociated(HeatMapTracker.Models.Tag,System.Int32)">
+            <summary>
+            Checks if a tag is already associated with a specific project.
+            </summary>
+            <param name="item">The tag to save.</param>
+            <param name="projectID">The ID of the project.</param>
+            <returns>If tag is already associated with this project</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.TagRepository.DeleteItemAsync(HeatMapTracker.Models.Tag)">
+            <summary>
+            Deletes a tag from the database.
+            </summary>
+            <param name="item">The tag to delete.</param>
+            <returns>The number of rows affected.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.TagRepository.DeleteItemAsync(HeatMapTracker.Models.Tag,System.Int32)">
+            <summary>
+            Deletes a tag from a specific project in the database.
+            </summary>
+            <param name="item">The tag to delete.</param>
+            <param name="projectID">The ID of the project.</param>
+            <returns>The number of rows affected.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.TagRepository.DropTableAsync">
+            <summary>
+            Drops the Tag and ProjectsTags tables from the database.
+            </summary>
+        </member>
+        <member name="T:HeatMapTracker.Data.TaskRepository">
+            <summary>
+            Repository class for managing tasks in the database.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Data.TaskRepository.#ctor(Microsoft.Extensions.Logging.ILogger{HeatMapTracker.Data.TaskRepository})">
+            <summary>
+            Initializes a new instance of the <see cref="T:HeatMapTracker.Data.TaskRepository"/> class.
+            </summary>
+            <param name="logger">The logger instance.</param>
+        </member>
+        <member name="M:HeatMapTracker.Data.TaskRepository.Init">
+            <summary>
+            Initializes the database connection and creates the Task table if it does not exist.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Data.TaskRepository.ListAsync">
+            <summary>
+            Retrieves a list of all tasks from the database.
+            </summary>
+            <returns>A list of <see cref="T:HeatMapTracker.Models.ProjectTask"/> objects.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.TaskRepository.ListAsync(System.Int32)">
+            <summary>
+            Retrieves a list of tasks associated with a specific project.
+            </summary>
+            <param name="projectId">The ID of the project.</param>
+            <returns>A list of <see cref="T:HeatMapTracker.Models.ProjectTask"/> objects.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.TaskRepository.GetAsync(System.Int32)">
+            <summary>
+            Retrieves a specific task by its ID.
+            </summary>
+            <param name="id">The ID of the task.</param>
+            <returns>A <see cref="T:HeatMapTracker.Models.ProjectTask"/> object if found; otherwise, null.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.TaskRepository.SaveItemAsync(HeatMapTracker.Models.ProjectTask)">
+            <summary>
+            Saves a task to the database. If the task ID is 0, a new task is created; otherwise, the existing task is updated.
+            </summary>
+            <param name="item">The task to save.</param>
+            <returns>The ID of the saved task.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.TaskRepository.DeleteItemAsync(HeatMapTracker.Models.ProjectTask)">
+            <summary>
+            Deletes a task from the database.
+            </summary>
+            <param name="item">The task to delete.</param>
+            <returns>The number of rows affected.</returns>
+        </member>
+        <member name="M:HeatMapTracker.Data.TaskRepository.DropTableAsync">
+            <summary>
+            Drops the Task table from the database.
+            </summary>
+        </member>
+        <member name="T:HeatMapTracker.Models.LocationPoint">
+            <summary>
+            Represents one recorded GPS location, stored in SQLite.
+            </summary>
+        </member>
+        <member name="T:HeatMapTracker.PageModels.MainPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.TodoCategoryData">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.MainPageModel._todoCategoryData"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.TodoCategoryColors">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.MainPageModel._todoCategoryColors"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.Tasks">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.MainPageModel._tasks"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.Projects">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.MainPageModel._projects"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.IsBusy">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.MainPageModel._isBusy"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.IsRefreshing">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.MainPageModel._isRefreshing"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.Today">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.MainPageModel._today"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.SelectedProject">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.MainPageModel.selectedProject"/>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.MainPageModel.refreshCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.MainPageModel.RefreshCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.RefreshCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.MainPageModel.Refresh"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.MainPageModel.navigatedToCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.MainPageModel.NavigatedToCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.NavigatedToCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.MainPageModel.NavigatedTo"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.MainPageModel.navigatedFromCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.MainPageModel.NavigatedFromCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.NavigatedFromCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.MainPageModel.NavigatedFrom"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.MainPageModel.appearingCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.MainPageModel.AppearingCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.AppearingCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.MainPageModel.Appearing"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.MainPageModel.taskCompletedCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.MainPageModel.TaskCompletedCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.TaskCompletedCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.MainPageModel.TaskCompleted(HeatMapTracker.Models.ProjectTask)"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.MainPageModel.addTaskCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.MainPageModel.AddTaskCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.AddTaskCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.MainPageModel.AddTask"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.MainPageModel.navigateToProjectCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.MainPageModel.NavigateToProjectCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.NavigateToProjectCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.MainPageModel.NavigateToProject(HeatMapTracker.Models.Project)"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.MainPageModel.navigateToTaskCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.MainPageModel.NavigateToTaskCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.NavigateToTaskCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.MainPageModel.NavigateToTask(HeatMapTracker.Models.ProjectTask)"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.MainPageModel.cleanTasksCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.MainPageModel.CleanTasksCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.MainPageModel.CleanTasksCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.MainPageModel.CleanTasks"/>.</summary>
+        </member>
+        <member name="T:HeatMapTracker.PageModels.ManageMetaPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ManageMetaPageModel.Categories">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.ManageMetaPageModel._categories"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ManageMetaPageModel.Tags">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.ManageMetaPageModel._tags"/>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ManageMetaPageModel.appearingCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ManageMetaPageModel.AppearingCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ManageMetaPageModel.AppearingCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ManageMetaPageModel.Appearing"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ManageMetaPageModel.saveCategoriesCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ManageMetaPageModel.SaveCategoriesCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ManageMetaPageModel.SaveCategoriesCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ManageMetaPageModel.SaveCategories"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ManageMetaPageModel.deleteCategoryCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ManageMetaPageModel.DeleteCategoryCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ManageMetaPageModel.DeleteCategoryCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ManageMetaPageModel.DeleteCategory(HeatMapTracker.Models.Category)"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ManageMetaPageModel.addCategoryCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ManageMetaPageModel.AddCategoryCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ManageMetaPageModel.AddCategoryCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ManageMetaPageModel.AddCategory"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ManageMetaPageModel.saveTagsCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ManageMetaPageModel.SaveTagsCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ManageMetaPageModel.SaveTagsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ManageMetaPageModel.SaveTags"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ManageMetaPageModel.deleteTagCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ManageMetaPageModel.DeleteTagCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ManageMetaPageModel.DeleteTagCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ManageMetaPageModel.DeleteTag(HeatMapTracker.Models.Tag)"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ManageMetaPageModel.addTagCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ManageMetaPageModel.AddTagCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ManageMetaPageModel.AddTagCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ManageMetaPageModel.AddTag"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ManageMetaPageModel.resetCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ManageMetaPageModel.ResetCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ManageMetaPageModel.ResetCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ManageMetaPageModel.Reset"/>.</summary>
+        </member>
+        <member name="T:HeatMapTracker.PageModels.ProjectDetailPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.Name">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.ProjectDetailPageModel._name"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.Description">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.ProjectDetailPageModel._description"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.Tasks">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.ProjectDetailPageModel._tasks"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.Categories">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.ProjectDetailPageModel._categories"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.Category">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.ProjectDetailPageModel._category"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.CategoryIndex">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.ProjectDetailPageModel._categoryIndex"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.AllTags">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.ProjectDetailPageModel._allTags"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.Icon">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.ProjectDetailPageModel._icon"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.IsBusy">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.ProjectDetailPageModel._isBusy"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.Icons">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.ProjectDetailPageModel._icons"/>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ProjectDetailPageModel.taskCompletedCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ProjectDetailPageModel.TaskCompletedCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.TaskCompletedCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ProjectDetailPageModel.TaskCompleted(HeatMapTracker.Models.ProjectTask)"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ProjectDetailPageModel.saveCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ProjectDetailPageModel.SaveCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.SaveCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ProjectDetailPageModel.Save"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ProjectDetailPageModel.addTaskCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ProjectDetailPageModel.AddTaskCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.AddTaskCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ProjectDetailPageModel.AddTask"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ProjectDetailPageModel.deleteCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ProjectDetailPageModel.DeleteCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.DeleteCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ProjectDetailPageModel.Delete"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ProjectDetailPageModel.navigateToTaskCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ProjectDetailPageModel.NavigateToTaskCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.NavigateToTaskCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ProjectDetailPageModel.NavigateToTask(HeatMapTracker.Models.ProjectTask)"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ProjectDetailPageModel.toggleTagCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ProjectDetailPageModel.ToggleTagCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.ToggleTagCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ProjectDetailPageModel.ToggleTag(HeatMapTracker.Models.Tag)"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ProjectDetailPageModel.iconSelectedCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ProjectDetailPageModel.IconSelectedCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.IconSelectedCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ProjectDetailPageModel.IconSelected(HeatMapTracker.Models.IconData)"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ProjectDetailPageModel.cleanTasksCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ProjectDetailPageModel.CleanTasksCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.CleanTasksCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ProjectDetailPageModel.CleanTasks"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ProjectDetailPageModel.selectionChangedCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ProjectDetailPageModel.SelectionChangedCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectDetailPageModel.SelectionChangedCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ProjectDetailPageModel.SelectionChanged(System.Object)"/>.</summary>
+        </member>
+        <member name="T:HeatMapTracker.PageModels.ProjectListPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectListPageModel.Projects">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.ProjectListPageModel._projects"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectListPageModel.SelectedProject">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.ProjectListPageModel.selectedProject"/>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ProjectListPageModel.appearingCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ProjectListPageModel.AppearingCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectListPageModel.AppearingCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ProjectListPageModel.Appearing"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ProjectListPageModel.navigateToProjectCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ProjectListPageModel.NavigateToProjectCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectListPageModel.NavigateToProjectCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ProjectListPageModel.NavigateToProject(HeatMapTracker.Models.Project)"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.ProjectListPageModel.addProjectCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.ProjectListPageModel.AddProjectCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.ProjectListPageModel.AddProjectCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.ProjectListPageModel.AddProject"/>.</summary>
+        </member>
+        <member name="T:HeatMapTracker.PageModels.TaskDetailPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.TaskDetailPageModel.Title">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.TaskDetailPageModel._title"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.TaskDetailPageModel.IsCompleted">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.TaskDetailPageModel._isCompleted"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.TaskDetailPageModel.Projects">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.TaskDetailPageModel._projects"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.TaskDetailPageModel.Project">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.TaskDetailPageModel._project"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.TaskDetailPageModel.SelectedProjectIndex">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.TaskDetailPageModel._selectedProjectIndex"/>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.TaskDetailPageModel.IsExistingProject">
+            <inheritdoc cref="F:HeatMapTracker.PageModels.TaskDetailPageModel._isExistingProject"/>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.TaskDetailPageModel.saveCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.TaskDetailPageModel.SaveCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.TaskDetailPageModel.SaveCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.TaskDetailPageModel.Save"/>.</summary>
+        </member>
+        <member name="F:HeatMapTracker.PageModels.TaskDetailPageModel.deleteCommand">
+            <summary>The backing field for <see cref="P:HeatMapTracker.PageModels.TaskDetailPageModel.DeleteCommand"/>.</summary>
+        </member>
+        <member name="P:HeatMapTracker.PageModels.TaskDetailPageModel.DeleteCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:HeatMapTracker.PageModels.TaskDetailPageModel.Delete"/>.</summary>
+        </member>
+        <member name="T:HeatMapTracker.Services.IErrorHandler">
+            <summary>
+            Error Handler Service.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Services.IErrorHandler.HandleError(System.Exception)">
+            <summary>
+            Handle error in UI.
+            </summary>
+            <param name="ex">Exception being thrown.</param>
+        </member>
+        <member name="T:HeatMapTracker.Services.ILocationTrackingService">
+            <summary>
+            Defines operations for tracking and retrieving location data.
+            </summary>
+        </member>
+        <member name="P:HeatMapTracker.Services.ILocationTrackingService.IsTracking">
+            <summary>
+            Indicates whether tracking is currently active.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Services.ILocationTrackingService.StartAsync(System.TimeSpan)">
+            <summary>
+            Starts tracking, capturing a location at the given interval.
+            Returns false if permissions or GPS are not available.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Services.ILocationTrackingService.StopAsync">
+            <summary>
+            Stops tracking if active.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Services.ILocationTrackingService.GetAllLocationsAsync">
+            <summary>
+            Gets all saved location points.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Services.ILocationTrackingService.ClearAsync">
+            <summary>
+            Deletes all saved location points.
+            </summary>
+        </member>
+        <member name="T:HeatMapTracker.Services.LocationDatabase">
+            <summary>
+            Wraps SQLite access for storing and retrieving GPS locations.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Services.LocationDatabase.InsertLocationAsync(HeatMapTracker.Models.LocationPoint)">
+            <summary>
+            Inserts a new location record.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Services.LocationDatabase.GetAllLocationsAsync">
+            <summary>
+            Returns all saved locations.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Services.LocationDatabase.DeleteAllAsync">
+            <summary>
+            Deletes all saved locations.
+            </summary>
+        </member>
+        <member name="T:HeatMapTracker.Services.LocationTrackingService">
+            <summary>
+            Periodically reads device location and saves it into the SQLite database.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Services.LocationTrackingService.CaptureLocationAsync">
+            <summary>
+            Reads the current GPS position and saves it.
+            </summary>
+        </member>
+        <member name="T:HeatMapTracker.Services.ModalErrorHandler">
+            <summary>
+            Modal Error Handler.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Services.ModalErrorHandler.HandleError(System.Exception)">
+            <summary>
+            Handle error in UI.
+            </summary>
+            <param name="ex">Exception.</param>
+        </member>
+        <member name="T:HeatMapTracker.Utilities.ProjectExtensions">
+            <summary>
+            Project Model Extensions
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Utilities.ProjectExtensions.IsNullOrNew(HeatMapTracker.Models.Project)">
+            <summary>
+            Check if the project is null or new.
+            </summary>
+            <param name="project"></param>
+            <returns></returns>
+        </member>
+        <member name="T:HeatMapTracker.Utilities.TaskUtilities">
+            <summary>
+            Task Utilities.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Utilities.TaskUtilities.FireAndForgetSafeAsync(System.Threading.Tasks.Task,HeatMapTracker.Services.IErrorHandler)">
+            <summary>
+            Fire and Forget Safe Async.
+            </summary>
+            <param name="task">Task to Fire and Forget.</param>
+            <param name="handler">Error Handler.</param>
+        </member>
+        <member name="M:HeatMapTracker.Views.HeatMapPage.RefreshHeatMapAsync">
+            <summary>
+            Draws heat circles on the map based on stored points.
+            </summary>
+        </member>
+        <member name="M:HeatMapTracker.Views.HeatMapPage.GetHeatColor(System.Double)">
+            <summary>
+            Maps intensity (0..1) to a semi-transparent color.
+            Low: blue, mid: orange, high: red.
+            </summary>
+        </member>
+        <member name="T:HeatMapTracker.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+        <member name="P:JsonContext.Boolean">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.Category">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.Project">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.ProjectsJson">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.ProjectTask">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.Tag">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.ListProject">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.ListProjectTask">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.ListTag">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.Int32">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.String">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.Default">
+            <summary>
+            The default <see cref="T:System.Text.Json.Serialization.JsonSerializerContext"/> associated with a default <see cref="T:System.Text.Json.JsonSerializerOptions"/> instance.
+            </summary>
+        </member>
+        <member name="P:JsonContext.GeneratedSerializerOptions">
+            <summary>
+            The source-generated options associated with this context.
+            </summary>
+        </member>
+        <member name="M:JsonContext.#ctor">
+            <inheritdoc/>
+        </member>
+        <member name="M:JsonContext.#ctor(System.Text.Json.JsonSerializerOptions)">
+            <inheritdoc/>
+        </member>
+        <member name="M:JsonContext.GetTypeInfo(System.Type)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_Button.TextColorTo(Microsoft.Maui.Controls.Button,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_DatePicker.TextColorTo(Microsoft.Maui.Controls.DatePicker,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_Editor.TextColorTo(Microsoft.Maui.Controls.Editor,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_Entry.TextColorTo(Microsoft.Maui.Controls.Entry,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_InputView.TextColorTo(Microsoft.Maui.Controls.InputView,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_Label.TextColorTo(Microsoft.Maui.Controls.Label,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_Picker.TextColorTo(Microsoft.Maui.Controls.Picker,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_RadioButton.TextColorTo(Microsoft.Maui.Controls.RadioButton,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_SearchBar.TextColorTo(Microsoft.Maui.Controls.SearchBar,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_TimePicker.TextColorTo(Microsoft.Maui.Controls.TimePicker,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TodoCategoryData">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TodoCategoryData" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TodoCategoryColors">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TodoCategoryColors" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Tasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Tasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Projects">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Projects" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsBusy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsRefreshing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsRefreshing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Today">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Today" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedProject">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedProject" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Categories">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Categories" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Tags">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Tags" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Name">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Name" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Description">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Description" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Category">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Category" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CategoryIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CategoryIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.AllTags">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "AllTags" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Icon">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Icon" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Icons">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Icons" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Title">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Title" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsCompleted">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsCompleted" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Project">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Project" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedProjectIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedProjectIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsExistingProject">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsExistingProject" generated properties.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TodoCategoryData">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TodoCategoryData" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TodoCategoryColors">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TodoCategoryColors" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Tasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Tasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Projects">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Projects" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsBusy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsRefreshing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsRefreshing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Today">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Today" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedProject">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedProject" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Categories">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Categories" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Tags">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Tags" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Name">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Name" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Description">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Description" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Category">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Category" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CategoryIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CategoryIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AllTags">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AllTags" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Icon">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Icon" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Icons">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Icons" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Title">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Title" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsCompleted">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsCompleted" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Project">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Project" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedProjectIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedProjectIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsExistingProject">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsExistingProject" generated properties.</summary>
+        </member>
+    </members>
+</doc>
