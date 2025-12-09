@@ -18,7 +18,7 @@
 		<!-- Google Maps API key -->
 		<meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyCdSSOPLhW54O62L3aGDyguMmWeGTQ7z5U" />
+            android:value="AIzahiddenforprivacypurpose" />
 
 	</application>
 

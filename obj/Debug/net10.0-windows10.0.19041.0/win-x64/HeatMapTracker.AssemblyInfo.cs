@@ -18,7 +18,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HeatMapTracker")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+414998c61f7dac4c9d194c70422bd4d10e5bcd1f")]
 [assembly: System.Reflection.AssemblyProductAttribute("HeatMapTracker")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HeatMapTracker")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
