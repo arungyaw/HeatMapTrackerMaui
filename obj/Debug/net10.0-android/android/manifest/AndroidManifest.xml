@@ -23,7 +23,7 @@
   </queries>
   <application android:name="crc6467e0c76b1e5d3541.MainApplication" android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:debuggable="true" android:extractNativeLibs="true" android:icon="@mipmap/appicon" android:label="HeatMapTracker">
     <!-- Google Maps API key -->
-    <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyCdSSOPLhW54O62L3aGDyguMmWeGTQ7z5U" />
+    <meta-data android:name="com.google.android.geo.API_KEY" android:value="redactedforsecuritypurpose" />
     <uses-library android:name="org.apache.http.legacy" android:required="false" />
     <activity android:name="crc6467e0c76b1e5d3541.MainActivity" android:configChanges="density|orientation|smallestScreenSize|screenLayout|screenSize|uiMode" android:exported="true" android:launchMode="singleTop" android:theme="@style/Maui.SplashTheme">
       <intent-filter>
